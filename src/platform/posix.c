@@ -347,7 +347,9 @@ static const char *detect_layout(void)
 
     if (env != NULL && *env != '\0') return env;
 
-    if (desktop && (match_cmd("gsettings get org.gnome.desktop.input-sources sources 2>/dev/null", "'xkb'", '\'', '\'')
+    // GNOME: `sources` is the configured list, the active one heads `mru-sources` (empty until a first switch)
+    if (desktop && (match_cmd("gsettings get org.gnome.desktop.input-sources mru-sources 2>/dev/null", "'xkb'", '\'', '\'')
+                    || match_cmd("gsettings get org.gnome.desktop.input-sources sources 2>/dev/null", "'xkb'", '\'', '\'')
                     || match_cmd("setxkbmap -query 2>/dev/null", "layout:", 0, 0))) {
         return layout_name;
     }
